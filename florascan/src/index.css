@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-primary: #012d1d;
+  --color-primary-container: #1b4332;
+  --color-on-primary-container: #86af99;
+  --color-secondary: #2b694d;
+  --color-accent: #95D5B2;
+  --color-surface: #f8f9fa;
+  --color-surface-container: #edeeef;
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #414844;
+  --color-outline: #717973;
+  --color-error: #ba1a1a;
+  --color-terracotta: #d17a58;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 3rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-surface text-on-surface antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@utility botanical-shadow {
+  --tw-shadow-color: rgba(1, 45, 29, 0.08);
+  box-shadow: 0 10px 30px -12px var(--tw-shadow-color);
+}
+
+@utility glass-card {
+  @apply bg-white/90 backdrop-blur-md border border-accent/20 botanical-shadow;
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(#012d1d 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility btn-primary {
+  @apply bg-primary text-white px-8 py-4 rounded-lg font-semibold transition-all hover:bg-primary-container active:translate-y-0.5 shadow-[0_2px_0_0_rgba(1,45,29,0.2)];
+}
+
+@utility btn-secondary {
+  @apply bg-accent/20 text-primary px-8 py-4 rounded-lg font-semibold transition-all hover:bg-accent/30 active:translate-y-0.5;
+}
